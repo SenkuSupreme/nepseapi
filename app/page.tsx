@@ -73,6 +73,46 @@ const ENDPOINTS: EndpointConfig[] = [
     category: "market-status",
     requiresAuth: false,
   },
+  {
+    name: "Market History",
+    endpoint: "/market-summary-history",
+    method: "GET",
+    description: "Historical market summary data",
+    category: "market-status",
+    requiresAuth: false,
+  },
+  {
+    name: "NEPSE Index",
+    endpoint: "/nepse-index",
+    method: "GET",
+    description: "Current NEPSE index values",
+    category: "market-status",
+    requiresAuth: false,
+  },
+  {
+    name: "All Indexes",
+    endpoint: "/index",
+    method: "GET",
+    description: "Complete list of all available indexes",
+    category: "market-status",
+    requiresAuth: false,
+  },
+  {
+    name: "Supply Demand",
+    endpoint: "/nepse-data/supplydemand",
+    method: "GET",
+    description: "Market supply and demand data",
+    category: "market-status",
+    requiresAuth: false,
+  },
+  {
+    name: "Market Capitalization by Date",
+    endpoint: "/nepse-data/marcapbydate/",
+    method: "GET",
+    description: "Market capitalization by specific date",
+    category: "market-status",
+    requiresAuth: false,
+  },
 
   // Securities & Companies with Parameters
   {
@@ -112,17 +152,158 @@ const ENDPOINTS: EndpointConfig[] = [
     ],
   },
   {
-    name: "Market Depth",
+    name: "Security Classification",
+    endpoint: "/security/classification",
+    method: "GET",
+    description: "Security categories and types",
+    category: "securities",
+    requiresAuth: false,
+  },
+  {
+    name: "Promoter Shares",
+    endpoint: "/security/promoters",
+    method: "GET",
+    description: "Promoter shareholding information",
+    category: "securities",
+    requiresAuth: false,
+  },
+  {
+    name: "Market Depth (Regular)",
     endpoint: "/nepse-data/marketdepth/{securityId}",
     method: "GET",
-    description: "Market depth for a specific security",
+    description:
+      "Regular market depth for a specific security (only during market hours)",
+    category: "securities",
+    requiresAuth: false,
+    marketHoursOnly: true,
+    parameters: [
+      {
+        name: "securityId",
+        placeholder: "Enter Security ID",
+        defaultValue: "8076",
+        required: true,
+      },
+    ],
+  },
+  {
+    name: "Market Depth (Odd Lot)",
+    endpoint: "/nepse-data/marketdepth-ol/{securityId}",
+    method: "GET",
+    description:
+      "Odd lot market depth for a specific security (only during market hours)",
+    category: "securities",
+    requiresAuth: false,
+    marketHoursOnly: true,
+    parameters: [
+      {
+        name: "securityId",
+        placeholder: "Enter Security ID",
+        defaultValue: "8076",
+        required: true,
+      },
+    ],
+  },
+  {
+    name: "Daily Trade Statistics",
+    endpoint: "/securityDailyTradeStat/{securityId}",
+    method: "GET",
+    description: "Daily trading statistics for a security",
     category: "securities",
     requiresAuth: false,
     parameters: [
       {
         name: "securityId",
         placeholder: "Enter Security ID",
-        defaultValue: "2806",
+        defaultValue: "58",
+        required: true,
+      },
+    ],
+  },
+
+  // Company Data
+  {
+    name: "Company List",
+    endpoint: "/company/list",
+    method: "GET",
+    description: "All listed companies",
+    category: "company",
+    requiresAuth: false,
+  },
+  {
+    name: "Company Graph Data",
+    endpoint: "/market/graphdata/{securityId}",
+    method: "POST",
+    description: "Historical graph data for a specific company",
+    category: "company",
+    requiresAuth: true,
+    parameters: [
+      {
+        name: "securityId",
+        placeholder: "Enter Security ID",
+        defaultValue: "131",
+        required: true,
+      },
+    ],
+  },
+  {
+    name: "Security Price History",
+    endpoint: "/market/security/price/{securityId}",
+    method: "GET",
+    description: "Price and volume history for a security",
+    category: "company",
+    requiresAuth: false,
+    parameters: [
+      {
+        name: "securityId",
+        placeholder: "Enter Security ID",
+        defaultValue: "8045",
+        required: true,
+      },
+    ],
+  },
+  {
+    name: "Stock Trading History",
+    endpoint: "/market/history/security/{securityId}",
+    method: "GET",
+    description: "Historical trading data for a security",
+    category: "company",
+    requiresAuth: false,
+    parameters: [
+      {
+        name: "securityId",
+        placeholder: "Enter Security ID",
+        defaultValue: "2790",
+        required: true,
+      },
+      {
+        name: "size",
+        placeholder: "Number of results",
+        defaultValue: "500",
+      },
+      {
+        name: "startDate",
+        placeholder: "Start date (YYYY-MM-DD)",
+        defaultValue: "2023-08-23",
+      },
+      {
+        name: "endDate",
+        placeholder: "End date (YYYY-MM-DD)",
+        defaultValue: "2024-08-23",
+      },
+    ],
+  },
+  {
+    name: "Security FloorSheet",
+    endpoint: "/security/floorsheet/{securityId}",
+    method: "POST",
+    description: "FloorSheet data for a specific security",
+    category: "company",
+    requiresAuth: true,
+    parameters: [
+      {
+        name: "securityId",
+        placeholder: "Enter Security ID",
+        defaultValue: "8045",
         required: true,
       },
     ],
@@ -133,7 +314,8 @@ const ENDPOINTS: EndpointConfig[] = [
     name: "Today's Prices",
     endpoint: "/nepse-data/today-price",
     method: "POST",
-    description: "Current stock prices",
+    description:
+      "Current stock prices for all securities (shows last trading day data when market closed)",
     category: "trading",
     requiresAuth: true,
   },
@@ -153,7 +335,7 @@ const ENDPOINTS: EndpointConfig[] = [
       {
         name: "size",
         placeholder: "Results per page",
-        defaultValue: "20",
+        defaultValue: "500",
       },
       {
         name: "sort",
@@ -166,7 +348,7 @@ const ENDPOINTS: EndpointConfig[] = [
     name: "Trading Average",
     endpoint: "/nepse-data/trading-average",
     method: "GET",
-    description: "Trading averages for specified days",
+    description: "N days trading average prices",
     category: "trading",
     requiresAuth: false,
     parameters: [
@@ -210,6 +392,21 @@ const ENDPOINTS: EndpointConfig[] = [
     ],
   },
   {
+    name: "Top Turnover",
+    endpoint: "/top-ten/turnover",
+    method: "GET",
+    description: "Highest turnover stocks",
+    category: "performers",
+    requiresAuth: false,
+    parameters: [
+      {
+        name: "all",
+        placeholder: "true/false",
+        defaultValue: "true",
+      },
+    ],
+  },
+  {
     name: "Top Volume",
     endpoint: "/top-ten/trade",
     method: "GET",
@@ -224,49 +421,276 @@ const ENDPOINTS: EndpointConfig[] = [
       },
     ],
   },
+  {
+    name: "Top Transactions",
+    endpoint: "/top-ten/transaction",
+    method: "GET",
+    description: "Most traded stocks by transaction count",
+    category: "performers",
+    requiresAuth: false,
+    parameters: [
+      {
+        name: "all",
+        placeholder: "true/false",
+        defaultValue: "true",
+      },
+    ],
+  },
 
-  // Index Graph Data with Parameters
+  // Index Graph Data (Main Indices)
   {
     name: "NEPSE Index Graph",
-    endpoint: "/graph/index/{indexId}",
+    endpoint: "/graph/index/58",
     method: "POST",
-    description: "Historical graph data for NEPSE indices",
-    category: "graphs",
+    description: "Main NEPSE index historical graph data",
+    category: "graphs-main",
+    requiresAuth: true,
+  },
+  {
+    name: "Sensitive Index Graph",
+    endpoint: "/graph/index/57",
+    method: "POST",
+    description: "Sensitive index historical graph data",
+    category: "graphs-main",
+    requiresAuth: true,
+  },
+  {
+    name: "Float Index Graph",
+    endpoint: "/graph/index/62",
+    method: "POST",
+    description: "Float index historical graph data",
+    category: "graphs-main",
+    requiresAuth: true,
+  },
+  {
+    name: "Sensitive Float Index Graph",
+    endpoint: "/graph/index/63",
+    method: "POST",
+    description: "Sensitive float index historical graph data",
+    category: "graphs-main",
+    requiresAuth: true,
+  },
+
+  // Index Graph Data (Sector Indices)
+  {
+    name: "Banking Index Graph",
+    endpoint: "/graph/index/51",
+    method: "POST",
+    description: "Banking sector index graph data",
+    category: "graphs-sector",
+    requiresAuth: true,
+  },
+  {
+    name: "Development Bank Index Graph",
+    endpoint: "/graph/index/55",
+    method: "POST",
+    description: "Development bank sector index graph data",
+    category: "graphs-sector",
+    requiresAuth: true,
+  },
+  {
+    name: "Finance Index Graph",
+    endpoint: "/graph/index/60",
+    method: "POST",
+    description: "Finance sector index graph data",
+    category: "graphs-sector",
+    requiresAuth: true,
+  },
+  {
+    name: "Hotel & Tourism Index Graph",
+    endpoint: "/graph/index/52",
+    method: "POST",
+    description: "Hotel and tourism sector index graph data",
+    category: "graphs-sector",
+    requiresAuth: true,
+  },
+  {
+    name: "Hydropower Index Graph",
+    endpoint: "/graph/index/54",
+    method: "POST",
+    description: "Hydropower sector index graph data",
+    category: "graphs-sector",
+    requiresAuth: true,
+  },
+  {
+    name: "Investment Index Graph",
+    endpoint: "/graph/index/67",
+    method: "POST",
+    description: "Investment sector index graph data",
+    category: "graphs-sector",
+    requiresAuth: true,
+  },
+  {
+    name: "Life Insurance Index Graph",
+    endpoint: "/graph/index/65",
+    method: "POST",
+    description: "Life insurance sector index graph data",
+    category: "graphs-sector",
+    requiresAuth: true,
+  },
+  {
+    name: "Manufacturing Index Graph",
+    endpoint: "/graph/index/56",
+    method: "POST",
+    description: "Manufacturing sector index graph data",
+    category: "graphs-sector",
+    requiresAuth: true,
+  },
+  {
+    name: "Microfinance Index Graph",
+    endpoint: "/graph/index/64",
+    method: "POST",
+    description: "Microfinance sector index graph data",
+    category: "graphs-sector",
+    requiresAuth: true,
+  },
+  {
+    name: "Mutual Fund Index Graph",
+    endpoint: "/graph/index/66",
+    method: "POST",
+    description: "Mutual fund sector index graph data",
+    category: "graphs-sector",
+    requiresAuth: true,
+  },
+  {
+    name: "Non-Life Insurance Index Graph",
+    endpoint: "/graph/index/59",
+    method: "POST",
+    description: "Non-life insurance sector index graph data",
+    category: "graphs-sector",
+    requiresAuth: true,
+  },
+  {
+    name: "Trading Index Graph",
+    endpoint: "/graph/index/61",
+    method: "POST",
+    description: "Trading sector index graph data",
+    category: "graphs-sector",
+    requiresAuth: true,
+  },
+  {
+    name: "Others Index Graph",
+    endpoint: "/graph/index/53",
+    method: "POST",
+    description: "Other sectors index graph data",
+    category: "graphs-sector",
+    requiresAuth: true,
+  },
+
+  // Sector & Member Data
+  {
+    name: "Sectorwise Options",
+    endpoint: "/sectorwise",
+    method: "GET",
+    description: "Available sector options",
+    category: "sector-member",
+    requiresAuth: false,
+  },
+  {
+    name: "Sectorwise by Date",
+    endpoint: "/sectorwise",
+    method: "GET",
+    description: "Sector details by business date",
+    category: "sector-member",
+    requiresAuth: false,
+    parameters: [
+      {
+        name: "businessDate",
+        placeholder: "Business date (YYYY-MM-DD)",
+        defaultValue: "2024-08-08",
+      },
+    ],
+  },
+  {
+    name: "Broker List",
+    endpoint: "/member",
+    method: "POST",
+    description: "List of stock brokers",
+    category: "sector-member",
     requiresAuth: true,
     parameters: [
       {
+        name: "size",
+        placeholder: "Number of results",
+        defaultValue: "500",
+      },
+    ],
+    postData: {
+      memberName: "",
+      contactPerson: "",
+      contactNumber: "",
+      memberCode: "",
+      provinceId: 0,
+      districtId: 0,
+      municipalityId: 0,
+      isDealer: "Y",
+    },
+  },
+  {
+    name: "Stock Dealers",
+    endpoint: "/member/dealer",
+    method: "POST",
+    description: "List of stock dealers",
+    category: "sector-member",
+    requiresAuth: true,
+    parameters: [
+      {
+        name: "size",
+        placeholder: "Number of results",
+        defaultValue: "500",
+      },
+    ],
+    postData: {
+      memberName: "",
+      contactPerson: "",
+      contactNumber: "",
+      memberCode: "",
+      provinceId: 0,
+      districtId: 0,
+      municipalityId: 0,
+      isDealer: "Y",
+    },
+  },
+
+  // Additional Data
+  {
+    name: "Index History",
+    endpoint: "/index/history/{indexId}",
+    method: "GET",
+    description: "Historical data for a specific index",
+    category: "additional",
+    requiresAuth: false,
+    parameters: [
+      {
         name: "indexId",
-        placeholder: "Index ID (58=NEPSE, 51=Banking, 54=Hydro)",
+        placeholder: "Index ID",
         defaultValue: "58",
         required: true,
       },
     ],
   },
-
-  // Additional Data with Parameters
   {
-    name: "Security Price History",
-    endpoint: "/market/security/price/{securityId}",
+    name: "Holiday Options",
+    endpoint: "/holiday/year",
     method: "GET",
-    description: "Price history for a specific security",
+    description: "Available holiday years",
+    category: "additional",
+    requiresAuth: false,
+  },
+  {
+    name: "Holiday by Year",
+    endpoint: "/holiday/list",
+    method: "GET",
+    description: "Holidays for a specific year",
     category: "additional",
     requiresAuth: false,
     parameters: [
       {
-        name: "securityId",
-        placeholder: "Enter Security ID",
-        defaultValue: "8045",
-        required: true,
+        name: "year",
+        placeholder: "Year (YYYY)",
+        defaultValue: "2024",
       },
     ],
-  },
-  {
-    name: "Company List",
-    endpoint: "/company/list",
-    method: "GET",
-    description: "All listed companies",
-    category: "additional",
-    requiresAuth: false,
   },
   {
     name: "Corporate Disclosures",
@@ -280,18 +704,23 @@ const ENDPOINTS: EndpointConfig[] = [
 
 const CATEGORIES = {
   "market-status": {
-    title: "📊 Market Status",
+    title: "📊 Market Status & Indices",
     description: "Real-time market status and basic information",
     color: "bg-blue-50 border-blue-200",
   },
   securities: {
-    title: "🏢 Securities & Details",
-    description: "Individual security information with parameters",
+    title: "🏢 Securities & Market Depth",
+    description: "Individual security information and market depth data",
     color: "bg-green-50 border-green-200",
+  },
+  company: {
+    title: "🏭 Company Data",
+    description: "Company-specific information and historical data",
+    color: "bg-teal-50 border-teal-200",
   },
   trading: {
     title: "💹 Trading Data",
-    description: "Real-time trading information",
+    description: "Real-time trading information and FloorSheet data",
     color: "bg-purple-50 border-purple-200",
   },
   performers: {
@@ -299,14 +728,24 @@ const CATEGORIES = {
     description: "Best and worst performing securities",
     color: "bg-orange-50 border-orange-200",
   },
-  graphs: {
-    title: "📈 Index Graphs",
-    description: "Historical index data",
+  "graphs-main": {
+    title: "� Maiin Index Graphs",
+    description: "Historical data for main NEPSE indices",
     color: "bg-red-50 border-red-200",
+  },
+  "graphs-sector": {
+    title: "📊 Sector Index Graphs",
+    description: "Historical data for sector-specific indices",
+    color: "bg-pink-50 border-pink-200",
+  },
+  "sector-member": {
+    title: "🏦 Sectors & Members",
+    description: "Sector information and broker/dealer data",
+    color: "bg-indigo-50 border-indigo-200",
   },
   additional: {
     title: "🔧 Additional Data",
-    description: "Extended market information",
+    description: "Extended market information and utilities",
     color: "bg-gray-50 border-gray-200",
   },
 };
@@ -489,28 +928,7 @@ export default function Home() {
     if (data === null || data === undefined) return "null";
     if (typeof data === "string") return data;
 
-    if (Array.isArray(data)) {
-      return `Array with ${data.length} items\n${JSON.stringify(
-        data.slice(0, 2),
-        null,
-        2
-      )}${data.length > 2 ? "\n..." : ""}`;
-    }
-
-    if (typeof data === "object") {
-      const keys = Object.keys(data);
-      if (keys.length > 4) {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const preview: Record<string, any> = {};
-        keys.slice(0, 4).forEach((key) => (preview[key] = (data as any)[key]));
-        return `Object with ${keys.length} properties\n${JSON.stringify(
-          preview,
-          null,
-          2
-        )}\n...`;
-      }
-    }
-
+    // Show complete JSON response without truncation
     return JSON.stringify(data, null, 2);
   };
 
@@ -527,9 +945,9 @@ export default function Home() {
           </p>
           <Card className="max-w-3xl mx-auto">
             <CardContent className="pt-6">
-              <div className="flex items-center gap-2 mb-4">
+              <div className="flex  text-center justify-center items-center gap-2 mb-4">
                 <AlertTriangle className="h-5 w-5 text-amber-500" />
-                <span className="font-semibold text-amber-700">
+                <span className="font-semibold text-amber-700 ">
                   Educational Purpose Only
                 </span>
               </div>
@@ -619,6 +1037,11 @@ export default function Home() {
                 seconds automatically. 401 errors trigger immediate token
                 refresh and retry.
               </p>
+              <p className="text-xs text-green-800 mt-1">
+                <strong>Market Hours:</strong> Some endpoints (Market Depth)
+                only return data during trading hours (11 AM - 3 PM Nepal Time,
+                Sun-Thu).
+              </p>
             </div>
           </CardContent>
         </Card>
@@ -686,7 +1109,9 @@ export default function Home() {
 
                         return (
                           <div
-                            key={endpointKey}
+                            key={`${endpointKey}-${endpoint.name
+                              .replace(/\s+/g, "-")
+                              .toLowerCase()}`}
                             className="border rounded-lg p-4"
                           >
                             <div className="flex items-start justify-between mb-3">
@@ -830,7 +1255,7 @@ export default function Home() {
                                   )}
                                 </div>
                                 <div className="p-3">
-                                  <pre className="text-xs font-mono overflow-x-auto bg-background p-3 rounded border max-h-48 overflow-y-auto whitespace-pre-wrap">
+                                  <pre className="text-xs font-mono overflow-x-auto bg-background p-3 rounded border max-h-96 overflow-y-auto whitespace-pre-wrap">
                                     {formatResponseData(response.data)}
                                   </pre>
                                 </div>
